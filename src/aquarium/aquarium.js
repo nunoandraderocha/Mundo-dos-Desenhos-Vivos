@@ -38,7 +38,9 @@ export class Aquarium{
  }
  drawBubble(c,b){c.save();c.globalAlpha=b.alpha;c.strokeStyle='#e5ffff';c.lineWidth=1.2;c.beginPath();c.arc(b.x,b.y,b.radius,0,Math.PI*2);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(b.x-b.radius*.3,b.y-b.radius*.3,Math.max(.6,b.radius*.2),0,Math.PI*2);c.fill();c.restore();}
  drawFish(c,fish,time){
-  const direction=fish.vx>=0?1:-1;c.save();c.translate(fish.x,fish.y+Math.sin(time*2+fish.phase)*1.5);c.scale(direction*fish.scale,fish.scale);const p=fish.palette,tail=Math.sin(fish.tailPhase)*.28;
+  const direction=fish.vx>=0?1:-1;c.save();c.translate(fish.x,fish.y+Math.sin(time*2+fish.phase)*1.5);c.scale(direction*fish.scale,fish.scale);
+  if(fish.image){const ratio=Math.min(76/fish.image.width,58/fish.image.height);c.drawImage(fish.image,-fish.image.width*ratio/2,-fish.image.height*ratio/2,fish.image.width*ratio,fish.image.height*ratio);c.restore();return;}
+  const p=fish.palette,tail=Math.sin(fish.tailPhase)*.28;
   c.save();c.rotate(tail);c.fillStyle=p.fin;c.strokeStyle=p.shade;c.lineWidth=2.2;c.beginPath();c.moveTo(-17,0);c.quadraticCurveTo(-31,-17,-39,-13);c.quadraticCurveTo(-36,0,-39,13);c.quadraticCurveTo(-28,17,-17,0);c.fill();c.stroke();c.restore();
   c.fillStyle=p.fin;c.strokeStyle=p.shade;c.lineWidth=1.8;c.beginPath();c.moveTo(-4,8);c.quadraticCurveTo(0,24,13,17);c.quadraticCurveTo(8,9,4,5);c.fill();c.stroke();
   c.fillStyle=p.body;c.strokeStyle=p.shade;c.lineWidth=2.4;c.beginPath();c.ellipse(0,0,24,16,0,0,Math.PI*2);c.fill();c.stroke();c.fillStyle=p.spot;c.globalAlpha=.65;
