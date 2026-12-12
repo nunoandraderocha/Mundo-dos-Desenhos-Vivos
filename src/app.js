@@ -23,6 +23,25 @@ function addFish(){
 }
 function readAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));reader.readAsDataURL(file);});}
 function loadImage(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Este ficheiro de imagem não é válido.'));image.src=src;});}
+function removePaperAndCrop(image){
+ const source=document.createElement('canvas');source.width=image.naturalWidth||image.width;source.height=image.naturalHeight||image.height;
+ const sourceContext=source.getContext('2d',{willReadFrequently:true});sourceContext.drawImage(image,0,0);
+ const frame=sourceContext.getImageData(0,0,source.width,source.height),pixels=frame.data;
+ let minX=source.width,minY=source.height,maxX=-1,maxY=-1;
+ for(let y=0;y<source.height;y++)for(let x=0;x<source.width;x++){
+  const i=(y*source.width+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+  const brightest=Math.min(r,g,b),spread=Math.max(r,g,b)-brightest;
+  if(brightest>218&&spread<38){pixels[i+3]=0;continue;}
+  if(pixels[i+3]>12){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
+ }
+ if(maxX<0)throw new Error('Não encontrei o desenho. Tenta uma fotografia com o papel bem iluminado.');
+ sourceContext.putImageData(frame,0,0);
+ const pad=Math.max(4,Math.round(Math.max(maxX-minX+1,maxY-minY+1)*.06));
+ minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(source.width-1,maxX+pad);maxY=Math.min(source.height-1,maxY+pad);
+ const result=document.createElement('canvas');result.width=maxX-minX+1;result.height=maxY-minY+1;
+ result.getContext('2d').drawImage(source,minX,minY,result.width,result.height,0,0,result.width,result.height);
+ return result;
+}
 function clearPending(){
  pendingImage=null;confirmUpload.disabled=true;uploadPanel.hidden=true;fileInput.value='';
  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
@@ -35,9 +54,10 @@ async function previewDrawing(file){
  if(file.size>8*1024*1024){hint.textContent='A imagem é muito grande. Escolhe uma imagem até 8 MB.';return;}
  try{
   status.textContent='A preparar a pré-visualização…';
-  const imageData=await readAsDataURL(file),image=await loadImage(imageData);
-  pendingImage={image,imageData};previewUrl=URL.createObjectURL(file);preview.src=previewUrl;
-  fileNameNode.textContent=file.name||'O meu desenho';fileHint.textContent='Carrega em “Enviar para o aquário” para confirmar.';
+  const originalData=await readAsDataURL(file),originalImage=await loadImage(originalData);
+  const croppedCanvas=removePaperAndCrop(originalImage),imageData=croppedCanvas.toDataURL('image/png'),image=await loadImage(imageData);
+  pendingImage={image,imageData};previewUrl=URL.createObjectURL(file);preview.src=imageData;
+  fileNameNode.textContent=file.name||'O meu desenho';fileHint.textContent='O fundo claro foi removido e o desenho recortado automaticamente. Confirma para o colocar no aquário.';
   uploadPanel.hidden=false;confirmUpload.disabled=false;status.textContent='Desenho pronto para enviar';hint.textContent='Confirma o envio para dar vida ao teu desenho!';
  }catch(error){clearPending();hint.textContent=error.message;status.textContent='Aquário pronto';}
 }
