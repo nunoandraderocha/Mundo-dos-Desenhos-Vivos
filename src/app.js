@@ -1,3 +1,4 @@
+import { cropToFishPixels } from './image/crop-to-fish.js';
 import { Aquarium } from './aquarium/aquarium.js';
 import { createFish } from './aquarium/fish.js';
 import { saveAquarium, loadAquarium } from './storage/database.js';
@@ -27,43 +28,13 @@ function removePaperAndCrop(image){
  const source=document.createElement('canvas');
  source.width=image.naturalWidth||image.width;source.height=image.naturalHeight||image.height;
  const ctx=source.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
- const width=source.width,height=source.height,total=width*height;
- const frame=ctx.getImageData(0,0,width,height),pixels=frame.data;
- const visited=new Uint8Array(total),queue=new Int32Array(total);
- const isPaper=i=>{const p=i*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2],low=Math.min(r,g,b),high=Math.max(r,g,b);return pixels[p+3]<12||(low>172&&high-low<72);};
- // Apaga apenas o papel claro ligado às margens. O branco dentro do peixe
- // (olhos, barriga e outros detalhes) fica preservado.
- let head=0,tail=0;
- const add=i=>{if(i<0||i>=total||visited[i]||!isPaper(i))return;visited[i]=1;queue[tail++]=i;};
- for(let x=0;x<width;x++){add(x);add((height-1)*width+x);}
- for(let y=1;y<height-1;y++){add(y*width);add(y*width+width-1);}
- while(head<tail){const i=queue[head++],x=i%width,y=(i/width)|0;if(x)add(i-1);if(x+1<width)add(i+1);if(y)add(i-width);if(y+1<height)add(i+width);}
- for(let i=0;i<total;i++)if(visited[i])pixels[i*4+3]=0;
- // Identifica o maior conjunto de traços ligado: o peixe, não as manchas
- // ou sombras isoladas do papel.
- const seen=new Uint8Array(total),work=new Int32Array(total);let largest=null;
- for(let start=0;start<total;start++){
-  if(seen[start]||pixels[start*4+3]<16)continue;
-  let h=0,t=0,minX=width,minY=height,maxX=-1,maxY=-1;seen[start]=1;work[t++]=start;
-  while(h<t){const i=work[h++],x=i%width,y=(i/width)|0;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
-   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=width||ny>=height)continue;const ni=ny*width+nx;if(!seen[ni]&&pixels[ni*4+3]>=16){seen[ni]=1;work[t++]=ni;}}
-  }
-  if(!largest||t>largest.size)largest={size:t,minX,minY,maxX,maxY};
- }
- if(!largest)throw new Error('Não encontrei o peixe. Tenta uma fotografia mais nítida e bem iluminada.');
- // Mantém pormenores separados, desde que estejam próximos do corpo.
- const margin=Math.max(12,Math.round(Math.max(width,height)*.025));
- const left=Math.max(0,largest.minX-margin),top=Math.max(0,largest.minY-margin),right=Math.min(width-1,largest.maxX+margin),bottom=Math.min(height-1,largest.maxY+margin);
- let minX=width,minY=height,maxX=-1,maxY=-1;
- for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=(y*width+x)*4;if(pixels[p+3]<16)continue;if(x<left||x>right||y<top||y>bottom){pixels[p+3]=0;continue;}minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);}
- if(maxX<minX||maxY<minY)throw new Error('Não foi possível recortar o peixe.');
- ctx.putImageData(frame,0,0);
- const pad=Math.max(3,Math.round(Math.max(maxX-minX+1,maxY-minY+1)*.035));
- minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(width-1,maxX+pad);maxY=Math.min(height-1,maxY+pad);
- const result=document.createElement('canvas');result.width=maxX-minX+1;result.height=maxY-minY+1;
- result.getContext('2d').drawImage(source,minX,minY,result.width,result.height,0,0,result.width,result.height);
+ const frame=ctx.getImageData(0,0,source.width,source.height);
+ const cropped=cropToFishPixels(source.width,source.height,frame.data);
+ const result=document.createElement('canvas');result.width=cropped.width;result.height=cropped.height;
+ result.getContext('2d').putImageData(new ImageData(cropped.data,cropped.width,cropped.height),0,0);
  return result;
 }
+
 function clearPending(){
  pendingImage=null;confirmUpload.disabled=true;uploadPanel.hidden=true;fileInput.value='';
  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
