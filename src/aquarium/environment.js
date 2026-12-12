@@ -1,0 +1,2 @@
+export function createBubbles(count,width,height){return Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,radius:1.5+Math.random()*4,speed:10+Math.random()*18,drift:Math.random()*1.2-.6,alpha:.18+Math.random()*.35}));}
+export function updateBubbles(bubbles,width,height,dt){for(const bubble of bubbles){bubble.y-=bubble.speed*dt;bubble.x+=bubble.drift*dt*10;if(bubble.y< -bubble.radius*2){bubble.y=height+bubble.radius;bubble.x=Math.random()*width;}}}
