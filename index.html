@@ -11,35 +11,20 @@
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Mundo dos Desenhos Vivos, início">
-        <span class="brand-mark" aria-hidden="true">🐠</span>
-        <span><strong>Mundo dos</strong><small>Desenhos Vivos</small></span>
-      </a>
-      <div class="top-actions">
-        <span class="save-status" id="save-status" role="status">Aquário pronto</span>
-        <button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" title="Ligar ou desligar sons" aria-label="Ligar ou desligar sons">♪</button>
-      </div>
+      <a class="brand" href="./" aria-label="Mundo dos Desenhos Vivos, início"><span class="brand-mark" aria-hidden="true">🐠</span><span><strong>Mundo dos</strong><small>Desenhos Vivos</small></span></a>
+      <div class="top-actions"><span class="save-status" id="save-status" role="status">Aquário pronto</span><button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" title="Ligar ou desligar sons" aria-label="Ligar ou desligar sons">♪</button></div>
     </header>
-    <section class="intro" aria-labelledby="page-title">
-      <div><p class="eyebrow">UM OCEANO SÓ TEU</p><h1 id="page-title">O meu aquário</h1><p class="intro-copy">Os teus desenhos são os protagonistas. Vamos pô-los a nadar!</p></div>
-      <div class="fish-count" aria-live="polite"><span id="fish-count">3</span><small>peixes no aquário</small></div>
-    </section>
-    <section class="tank-wrap" aria-label="Aquário digital">
-      <div class="tank-frame">
-        <canvas id="aquarium" aria-label="Aquário com peixes a nadar. Usa os controlos abaixo para adicionar peixes ou tocar num peixe para o selecionar.">O teu navegador não suporta Canvas.</canvas>
-        <div class="tank-overlay tank-overlay-top"><span class="sun-glow" aria-hidden="true"></span><span class="water-label">ÁGUA MÁGICA</span></div>
-        <div class="tank-overlay tank-overlay-bottom"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
-        <div class="tank-hint" id="tank-hint">Toca num peixe para o conheceres</div>
-      </div><div class="tank-base" aria-hidden="true"></div>
-    </section>
+    <section class="intro" aria-labelledby="page-title"><div><p class="eyebrow">UM OCEANO SÓ TEU</p><h1 id="page-title">O meu aquário</h1><p class="intro-copy">Os teus desenhos são os protagonistas. Vamos pô-los a nadar!</p></div><div class="fish-count" aria-live="polite"><span id="fish-count">3</span><small>peixes no aquário</small></div></section>
+    <section class="tank-wrap" aria-label="Aquário digital"><div class="tank-frame">
+      <canvas id="aquarium" aria-label="Aquário com peixes a nadar. Usa os controlos abaixo para adicionar peixes ou tocar num peixe para o selecionar.">O teu navegador não suporta Canvas.</canvas>
+      <div class="tank-overlay tank-overlay-top"><span class="sun-glow" aria-hidden="true"></span><span class="water-label">ÁGUA MÁGICA</span></div><div class="tank-overlay tank-overlay-bottom"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div><div class="tank-hint" id="tank-hint">Toca num peixe para o conheceres</div>
+    </div><div class="tank-base" aria-hidden="true"></div></section>
     <section class="control-panel" aria-label="Controlos do aquário">
       <div class="selected-fish" id="selected-fish" aria-live="polite"><span class="selected-avatar" id="selected-avatar">🐟</span><span class="selected-copy"><strong id="selected-name">Escolhe um peixe</strong><small id="selected-description">Cada peixe tem a sua própria personalidade.</small></span></div>
-      <div class="control-buttons">
-        <button class="button button-primary" id="add-fish" type="button"><span aria-hidden="true">＋</span> Adicionar peixe</button>
-        <button class="button button-soft" id="pause-toggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pausar</button>
-      </div>
+      <div class="control-buttons"><button class="button button-primary" id="add-fish" type="button"><span aria-hidden="true">＋</span> Peixe mágico</button><button class="button button-drawing" id="import-drawing" type="button"><span aria-hidden="true">📷</span> O meu desenho</button><button class="button button-soft" id="pause-toggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> Pausar</button></div>
+      <input id="drawing-file" class="visually-hidden" type="file" accept="image/*" capture="environment" aria-label="Fotografar ou escolher um desenho">
     </section>
-    <section class="next-step" aria-labelledby="next-title"><div class="next-icon" aria-hidden="true">🎨</div><div><h2 id="next-title">O próximo peixe pode ser teu!</h2><p>Na próxima etapa, vamos fotografar um desenho pintado por ti e trazê-lo para este aquário.</p></div><span class="coming-soon">EM BREVE</span></section>
+    <section class="next-step" aria-labelledby="next-title"><div class="next-icon" aria-hidden="true">🎨</div><div><h2 id="next-title">O teu desenho já pode nadar!</h2><p>Fotografa um desenho ou escolhe uma imagem. O original fica guardado neste dispositivo.</p></div><span class="coming-soon">NOVA FUNÇÃO</span></section>
     <footer><span>Feito de imaginação e lápis de cor.</span><span id="storage-indicator">As tuas criações ficam neste dispositivo.</span></footer>
   </main>
   <script type="module" src="./src/app.js"></script>
