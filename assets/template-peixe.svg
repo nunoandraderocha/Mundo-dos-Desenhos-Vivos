@@ -1,33 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123" viewBox="0 0 794 1123">
-  <title>O meu peixe mágico — desenho para pintar</title>
-  <rect width="794" height="1123" fill="#fff"/>
-  <g fill="#222" font-family="Arial, sans-serif" text-anchor="middle">
-    <text x="397" y="105" font-size="36" font-weight="700">O MEU PEIXE MÁGICO</text>
-    <text x="397" y="148" font-size="19">Pinta o peixe e prepara-o para nadar no aquário!</text>
-  </g>
-  <g stroke="#171717" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
-    <!-- Cauda e barbatanas ficam atrás do corpo -->
-    <path d="M225 520 L105 420 Q78 520 105 620 Z"/>
-    <path d="M335 395 Q390 285 485 365 Q450 410 405 430 Z"/>
-    <path d="M345 640 Q405 745 505 660 Q455 625 410 605 Z"/>
-    <!-- Corpo -->
-    <path d="M190 520 C235 385 420 340 555 405 C615 435 650 485 665 520 C620 625 500 690 365 670 C275 657 215 600 190 520 Z"/>
-    <!-- Barbatana lateral -->
-    <path d="M365 520 Q425 455 490 515 Q430 585 365 520 Z"/>
-    <!-- Olho e expressão -->
-    <circle cx="570" cy="475" r="17" fill="#171717" stroke="none"/>
-    <path d="M625 535 Q647 548 666 532" fill="none" stroke-width="5"/>
-    <!-- Guelra -->
-    <path d="M285 455 Q330 520 285 590" fill="none" stroke-width="5"/>
-  </g>
-  <g fill="none" stroke="#777" stroke-width="2" stroke-dasharray="6 8">
-    <path d="M105 820 H689"/>
-  </g>
-  <g fill="#333" font-family="Arial, sans-serif">
-    <text x="105" y="875" font-size="21">O meu peixe chama-se:</text>
-    <path d="M355 880 H685" stroke="#333" stroke-width="2"/>
-    <text x="105" y="955" font-size="21">Desenhado por:</text>
-    <path d="M285 960 H685" stroke="#333" stroke-width="2"/>
-  </g>
-  <text x="397" y="1060" fill="#888" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">Mundo dos Desenhos Vivos</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="589" height="460" viewBox="78 285 589 460">
+ <title>Template de peixe para pintar</title>
+ <desc>Peixe isolado, sem títulos nem margens da folha, recortado pelos limites da cauda e barbatanas.</desc>
+ <rect x="78" y="285" width="589" height="460" fill="#fff"/>
+ <g stroke="#171717" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+  <path d="M225 520 L105 420 Q78 520 105 620 Z"/>
+  <path d="M335 395 Q390 285 485 365 Q450 410 405 430 Z"/>
+  <path d="M345 640 Q405 745 505 660 Q455 625 410 605 Z"/>
+  <path d="M190 520 C235 385 420 340 555 405 C615 435 650 485 665 520 C620 625 500 690 365 670 C275 657 215 600 190 520 Z"/>
+  <path d="M365 520 Q425 455 490 515 Q430 585 365 520 Z"/>
+  <circle cx="570" cy="475" r="17" fill="#171717" stroke="none"/>
+  <path d="M625 535 Q647 548 666 532" fill="none" stroke-width="5"/>
+  <path d="M285 455 Q330 520 285 590" fill="none" stroke-width="5"/>
+ </g>
 </svg>
