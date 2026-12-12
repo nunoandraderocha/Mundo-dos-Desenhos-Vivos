@@ -1,0 +1,17 @@
+# Test verdicts
+
+## 2026-12-12 — Fase 1 (primeira implementação)
+
+| Teste | Resultado | Estado |
+|---|---|---|
+| Movimento horizontal | Avança de acordo com velocidade e delta temporal limitado | PASS |
+| Limite direito | Inverte direção e permanece dentro do aquário | PASS |
+| Limites verticais | Mantém o peixe dentro dos limites | PASS |
+| Separação simples | Peixes próximos recebem impulso de afastamento | PASS |
+| Sintaxe dos módulos JavaScript | node --check em todos os módulos da aplicação | PASS |
+| Interface responsiva | CSS com breakpoint para ecrãs estreitos | Implementado; inspeção visual em dispositivos pendente |
+| Persistência IndexedDB | Guardar e recuperar estado do aquário | Implementado; teste de browser pendente |
+
+**Resultado dos testes unitários:** 4 aprovados, 0 falhados.
+
+**Estado global:** Fase 1 implementada; validação funcional em browser/dispositivos reais ainda pendente.
