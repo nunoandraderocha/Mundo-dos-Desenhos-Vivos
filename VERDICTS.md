@@ -21,3 +21,10 @@
 - Criada bateria automatizada para recorte: limites do peixe, remoção do papel, preservação de brancos internos, exclusão de sujidade isolada, barbatanas/cauda, transparência e imagem sem peixe.
 - Template SVG simplificado e recortado ao viewBox que contém apenas cauda, corpo e barbatanas.
 - Desenhos importados nadam com os restantes peixes e recebem oscilação/rotação subtil para parecerem vivos.
+
+
+## 2026-12-12 — Visitantes ocasionais do aquário
+- Gato curioso: aparece ocasionalmente, atravessa parte do aquário e brinca com a pata.
+- Mergulhador: atravessa o aquário de tempos a tempos, com barbatanas, máscara e bolhas.
+- Visitantes desenhados em Canvas, sem imagens externas, com movimento baseado no tempo e dimensões responsivas.
+- Testes: cadência, movimento, saída de cena e adaptação ao tamanho do aquário.
