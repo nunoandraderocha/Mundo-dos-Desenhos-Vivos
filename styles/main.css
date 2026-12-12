@@ -13,3 +13,7 @@
 .drawing-upload-copy{min-width:0}.drawing-upload-copy strong,.drawing-upload-copy small{display:block}.drawing-upload-copy strong{overflow-wrap:anywhere;font-size:12px;font-weight:900}.drawing-upload-copy small{margin-top:4px;color:#668493;font-size:11px;line-height:1.4}
 .drawing-upload-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}.button-cancel{background:#f2f5f6;color:#55717d;box-shadow:none}.button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 @media(max-width:700px){.drawing-upload{grid-template-columns:64px minmax(0,1fr);gap:10px}.drawing-preview-wrap{width:64px;height:64px}.drawing-upload-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.drawing-upload-actions #confirm-upload{grid-column:1/-1;grid-row:1}.drawing-upload-actions .button{padding:11px 9px}}
+
+.button-template{display:inline-flex;align-items:center;justify-content:center;background:#fff3d7;color:#805b16;text-decoration:none;box-shadow:0 4px 0 #f0dfb8}
+.button-template:focus-visible{outline:3px solid #ffbd52;outline-offset:3px}
+@media(max-width:620px){.control-buttons .button-template{grid-column:1/-1}}
