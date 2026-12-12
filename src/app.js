@@ -3,7 +3,8 @@ import { createFish } from './aquarium/fish.js';
 import { saveAquarium, loadAquarium } from './storage/database.js';
 
 const canvas=document.querySelector('#aquarium'),count=document.querySelector('#fish-count'),addButton=document.querySelector('#add-fish'),importButton=document.querySelector('#import-drawing'),fileInput=document.querySelector('#drawing-file'),pauseButton=document.querySelector('#pause-toggle'),status=document.querySelector('#save-status'),nameNode=document.querySelector('#selected-name'),descriptionNode=document.querySelector('#selected-description'),avatarNode=document.querySelector('#selected-avatar'),hint=document.querySelector('#tank-hint');
-let saveTimer, drawingNumber=1;
+const uploadPanel=document.querySelector('#drawing-upload'),preview=document.querySelector('#drawing-preview'),fileNameNode=document.querySelector('#drawing-file-name'),fileHint=document.querySelector('#drawing-file-hint'),confirmUpload=document.querySelector('#confirm-upload'),changeDrawing=document.querySelector('#change-drawing'),cancelUpload=document.querySelector('#cancel-upload');
+let saveTimer,drawingNumber=1,pendingImage=null,previewUrl=null;
 const aquarium=new Aquarium(canvas,selectFish);
 function selectFish(fish){nameNode.textContent=fish.name;descriptionNode.textContent=fish.image?'Um desenho original a explorar o oceano!':'Gosta de explorar o aquário e fazer bolhinhas.';avatarNode.textContent=fish.image?'🎨':'🐟';hint.textContent=`${fish.name} diz olá!`;}
 function updateCount(){count.textContent=String(aquarium.fish.length);}
@@ -22,23 +23,40 @@ function addFish(){
 }
 function readAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));reader.readAsDataURL(file);});}
 function loadImage(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('Este ficheiro de imagem não é válido.'));image.src=src;});}
-async function importDrawing(file){
- if(!file)return;
- if(atCapacity()){fileInput.value='';return;}
- if(!file.type.startsWith('image/')){hint.textContent='Escolhe uma fotografia ou imagem.';fileInput.value='';return;}
- if(file.size>8*1024*1024){hint.textContent='A imagem é muito grande. Escolhe uma imagem até 8 MB.';fileInput.value='';return;}
+function clearPending(){
+ pendingImage=null;confirmUpload.disabled=true;uploadPanel.hidden=true;fileInput.value='';
+ if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
+ preview.removeAttribute('src');
+}
+async function previewDrawing(file){
+ clearPending();if(!file)return;
+ if(atCapacity())return;
+ if(!file.type.startsWith('image/')){hint.textContent='Escolhe uma fotografia ou imagem.';return;}
+ if(file.size>8*1024*1024){hint.textContent='A imagem é muito grande. Escolhe uma imagem até 8 MB.';return;}
  try{
-  status.textContent='A preparar o desenho…';
+  status.textContent='A preparar a pré-visualização…';
   const imageData=await readAsDataURL(file),image=await loadImage(imageData);
+  pendingImage={image,imageData};previewUrl=URL.createObjectURL(file);preview.src=previewUrl;
+  fileNameNode.textContent=file.name||'O meu desenho';fileHint.textContent='Carrega em “Enviar para o aquário” para confirmar.';
+  uploadPanel.hidden=false;confirmUpload.disabled=false;status.textContent='Desenho pronto para enviar';hint.textContent='Confirma o envio para dar vida ao teu desenho!';
+ }catch(error){clearPending();hint.textContent=error.message;status.textContent='Aquário pronto';}
+}
+async function uploadDrawing(){
+ if(!pendingImage||confirmUpload.disabled||atCapacity())return;
+ confirmUpload.disabled=true;changeDrawing.disabled=true;cancelUpload.disabled=true;status.textContent='A enviar o desenho…';
+ try{
   const fish=createFish(aquarium.width,aquarium.height,aquarium.fish.length);
-  fish.id=`drawing-${Date.now()}`;fish.name=`Desenho ${drawingNumber++}`;fish.image=image;fish.imageData=imageData;fish.radius=34;fish.scale=1;
-  aquarium.addFish(fish);selectFish(fish);updateCount();scheduleSave();hint.textContent=`${fish.name} ganhou vida e já está a nadar!`;
- }catch(error){hint.textContent=error.message;status.textContent='Aquário pronto';}
- finally{fileInput.value='';}
+  fish.id=`drawing-${Date.now()}`;fish.name=`Desenho ${drawingNumber++}`;fish.image=pendingImage.image;fish.imageData=pendingImage.imageData;fish.radius=34;fish.scale=1;
+  aquarium.addFish(fish);selectFish(fish);updateCount();scheduleSave();hint.textContent=`${fish.name} ganhou vida e já está a nadar!`;clearPending();status.textContent='Desenho adicionado ao aquário';
+ }catch(error){confirmUpload.disabled=false;hint.textContent='Não foi possível adicionar o desenho. Tenta novamente.';status.textContent='Erro no envio';}
+ finally{changeDrawing.disabled=false;cancelUpload.disabled=false;}
 }
 addButton.addEventListener('click',addFish);
 importButton.addEventListener('click',()=>fileInput.click());
-fileInput.addEventListener('change',event=>importDrawing(event.target.files?.[0]));
+fileInput.addEventListener('change',event=>previewDrawing(event.target.files?.[0]));
+confirmUpload.addEventListener('click',uploadDrawing);
+changeDrawing.addEventListener('click',()=>fileInput.click());
+cancelUpload.addEventListener('click',()=>{clearPending();status.textContent='Aquário pronto';hint.textContent='Podes escolher outro desenho quando quiseres.';});
 pauseButton.addEventListener('click',()=>{aquarium.paused=!aquarium.paused;pauseButton.setAttribute('aria-pressed',String(aquarium.paused));pauseButton.innerHTML=aquarium.paused?'<span aria-hidden="true">▶</span> Continuar':'<span aria-hidden="true">Ⅱ</span> Pausar';});
 document.querySelector('#sound-toggle').addEventListener('click',event=>{const button=event.currentTarget,enabled=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(enabled));button.title=enabled?'Sons ainda não disponíveis':'Ligar ou desligar sons';hint.textContent=enabled?'Os sons chegam numa próxima aventura!':'O aquário está em silêncio.';});
 async function initialise(){
@@ -56,4 +74,4 @@ async function initialise(){
  updateCount();selectFish(aquarium.fish[0]);aquarium.start();
 }
 initialise();
-window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);persist();});
+window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);persist();if(previewUrl)URL.revokeObjectURL(previewUrl);});
