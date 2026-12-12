@@ -1,0 +1,4 @@
+const palettes=[{body:'#ff9c65',shade:'#ed684f',fin:'#ffd36e',spot:'#fff0bd'},{body:'#8de0c9',shade:'#43bcae',fin:'#d3a6ef',spot:'#f5f0ff'},{body:'#ffd76e',shade:'#f4a94f',fin:'#ff8b9b',spot:'#fff7d6'},{body:'#9dc5ff',shade:'#658bd9',fin:'#f3a5ca',spot:'#eef7ff'},{body:'#ed9bd0',shade:'#c76cae',fin:'#ffcc75',spot:'#fff0f8'}];
+const names=['Pipoca','Bolinha','Faísca','Marujo','Estrelinha','Tico','Nadinha','Pérola','Confete','Lima'];let nextId=1;
+export function createFish(width,height,index=0){const palette=palettes[index%palettes.length],name=names[index%names.length],speed=28+(index%4)*8;return{id:`fish-${nextId++}`,name,palette,x:width*(.2+Math.random()*.6),y:height*(.25+Math.random()*.5),vx:(Math.random()>.5?1:-1)*speed,radius:25+(index%3)*3,wobble:10+Math.random()*8,phase:Math.random()*Math.PI*2,frequency:1.2+Math.random(),tailPhase:Math.random()*Math.PI*2,tailSpeed:8+Math.random()*3,scale:.82+Math.random()*.28};}
+export function resetFishIds(){nextId=1;}
