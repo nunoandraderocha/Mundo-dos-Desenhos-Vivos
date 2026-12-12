@@ -15,3 +15,9 @@
 **Resultado dos testes unitários:** 4 aprovados, 0 falhados.
 
 **Estado global:** Fase 1 implementada; validação funcional em browser/dispositivos reais ainda pendente.
+
+
+## 2026-12-12 — Recorte e animação
+- Criada bateria automatizada para recorte: limites do peixe, remoção do papel, preservação de brancos internos, exclusão de sujidade isolada, barbatanas/cauda, transparência e imagem sem peixe.
+- Template SVG simplificado e recortado ao viewBox que contém apenas cauda, corpo e barbatanas.
+- Desenhos importados nadam com os restantes peixes e recebem oscilação/rotação subtil para parecerem vivos.
