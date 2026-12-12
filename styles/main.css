@@ -7,3 +7,9 @@
 .button-drawing{background:#dff5ee;color:#176b61;box-shadow:0 4px 0 #b8e4d7}
 .button-drawing:focus-visible{outline:3px solid #ffbd52;outline-offset:3px}
 @media(max-width:620px){.control-buttons{grid-template-columns:1fr 1fr}.control-buttons .button-soft{grid-column:1/-1}.button{white-space:normal}}
+
+.drawing-upload{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;margin-top:14px;padding:13px;border:1px solid #b9dfe2;border-radius:18px;background:#ffffffd9;box-shadow:0 5px 16px #125d7410}
+.drawing-upload[hidden]{display:none}.drawing-preview-wrap{display:grid;place-items:center;width:76px;height:76px;overflow:hidden;border-radius:12px;background:#eaf8fb}.drawing-preview-wrap img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.drawing-upload-copy{min-width:0}.drawing-upload-copy strong,.drawing-upload-copy small{display:block}.drawing-upload-copy strong{overflow-wrap:anywhere;font-size:12px;font-weight:900}.drawing-upload-copy small{margin-top:4px;color:#668493;font-size:11px;line-height:1.4}
+.drawing-upload-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}.button-cancel{background:#f2f5f6;color:#55717d;box-shadow:none}.button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+@media(max-width:700px){.drawing-upload{grid-template-columns:64px minmax(0,1fr);gap:10px}.drawing-preview-wrap{width:64px;height:64px}.drawing-upload-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.drawing-upload-actions #confirm-upload{grid-column:1/-1;grid-row:1}.drawing-upload-actions .button{padding:11px 9px}}
